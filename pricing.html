@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reusable Pricing Card</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+/* CARD STYLE */
+.pricing {
+    width: 300px;
+    margin: 50px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px #ccc;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 20px;
+    color: green;
+    margin-bottom: 15px;
+}
+
+.features {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 15px;
+}
+
+.features li {
+    padding: 6px;
+    border-bottom: 1px solid #eee;
+}
+
+.btn {
+    background: blue;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background: darkblue;
+}
+</style>
+</head>
+
+<body>
+
+<div id="card-container"></div>
+
+<script>
+
+/* REUSABLE COMPONENT */
+function Card(title, price, features) {
+    return `
+    <div class="pricing">
+        <h2 class="title">${title}</h2>
+        <p class="price">${price}</p>
+        <ul class="features">
+            ${features.map(feature => `<li>${feature}</li>`).join('')}
+        </ul>
+        <button class="btn" onclick="alert('Trial Started!')">
+            Start Trial
+        </button>
+    </div>
+    `;
+}
+
+/* CALL COMPONENT */
+document.getElementById("card-container").innerHTML =
+Card("Basic Plan", "$9.99 /month", [
+    "1 GB Storage",
+    "Basic Support",
+    "All Core Features"
+]);
+
+</script>
+
+</body>
+</html>
